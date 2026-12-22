@@ -1,6 +1,6 @@
 {
-  "name": "SVG Color Analyzer",
-  "short_name": "SVG Colors",
+  "name": "SVG Farb-Analysator",
+  "short_name": "SVG Farb-Analysator",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -23,5 +23,7 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./",
+  "lang": "de"
 }

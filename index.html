@@ -67,6 +67,7 @@
     </style>
 
     <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="SVG Farb-Analysator">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#4f46e5">
@@ -260,10 +261,12 @@
             }
         };
 
-        let currentLang = 'de';
+        let currentLang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'de';
         let currentFile = null;
         let svgDataUrl = null;
         let debounceTimer;
+
+        document.addEventListener('DOMContentLoaded', () => updateTexts());
 
         // UI Elements
         const uploadView = document.getElementById('uploadView');
@@ -280,6 +283,11 @@
         function updateTexts() {
             document.documentElement.lang = currentLang;
             document.title = i18n[currentLang].title;
+            // Name für den Home-Bildschirm und Startsprache der abgelegten App
+            document.querySelector('meta[name="apple-mobile-web-app-title"]').content = i18n[currentLang].title;
+            document.querySelector('link[rel="manifest"]').setAttribute('href',
+                currentLang === 'en' ? 'manifest.en.webmanifest' : 'manifest.webmanifest');
+            history.replaceState(null, '', currentLang === 'en' ? '?lang=en' : location.pathname);
             document.getElementById('langBtn').textContent = currentLang === 'de' ? 'EN' : 'DE';
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
