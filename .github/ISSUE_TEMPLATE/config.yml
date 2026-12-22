@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question / Frage
+    url: https://github.com/dwohlgemuth-link/svg-color-analyzer/discussions
+    about: General questions belong in GitHub Discussions.

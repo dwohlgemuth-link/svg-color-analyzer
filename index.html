@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title data-i18n="title">SVG Farb-Analysator</title>
+    <meta name="description" content="Upload an SVG and see which colors it contains and in what proportions, pixel by pixel, in your browser.">
+    <meta name="author" content="Damon C. Wohlgemuth-Link">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SVG Color Analyzer">
+    <meta property="og:description" content="Upload an SVG and see which colors it contains and in what proportions, pixel by pixel, in your browser.">
+    <meta property="og:url" content="https://dwohlgemuth-link.github.io/svg-color-analyzer/">
+    <meta property="og:image" content="https://dwohlgemuth-link.github.io/svg-color-analyzer/docs/images/banner.png">
+    <meta name="twitter:card" content="summary_large_image">
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -58,52 +66,10 @@
         }
     </style>
 
-    <script>
-        // PWA Setup
-        document.addEventListener('DOMContentLoaded', () => {
-            const manifestData = {
-                "name": "SVG Color Analyzer",
-                "short_name": "SVG Colors",
-                "start_url": ".",
-                "display": "standalone",
-                "background_color": "#f8fafc",
-                "theme_color": "#4f46e5",
-                "icons": [
-                    {
-                        "src": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%234f46e5' rx='100'/%3E%3Ccircle cx='256' cy='256' r='150' fill='white' opacity='0.2'/%3E%3Cpath d='M256 106L386 331H126Z' fill='white'/%3E%3C/svg%3E",
-                        "sizes": "192x192 512x512",
-                        "type": "image/svg+xml",
-                        "purpose": "any maskable"
-                    }
-                ]
-            };
-            const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
-            const manifestUrl = URL.createObjectURL(manifestBlob);
-            
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = manifestUrl;
-            document.head.appendChild(manifestLink);
-
-            const appleIcon = document.createElement('link');
-            appleIcon.rel = 'apple-touch-icon';
-            appleIcon.href = manifestData.icons[0].src;
-            document.head.appendChild(appleIcon);
-        });
-
-        const swCode = `
-            const CACHE_NAME = 'svg-color-v1';
-            self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
-            self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
-            self.addEventListener('fetch', (event) => event.respondWith(fetch(event.request).catch(() => caches.match(event.request))));
-        `;
-        try {
-            const blob = new Blob([swCode], { type: 'application/javascript' });
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(e => console.info('SW blockiert (OK in Vorschau)'));
-            }
-        } catch(e) {}
-    </script>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" href="icons/icon-192.png">
+    <meta name="theme-color" content="#4f46e5">
 </head>
 <body class="min-h-screen p-4 md:p-8">
 
@@ -591,6 +557,12 @@
                     </tr>
                 `;
             });
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js')
+                .catch((error) => console.info('Offline-Funktion nicht verfügbar:', error.message)));
         }
     </script>
 </body>

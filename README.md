@@ -1,48 +1,76 @@
-# SVG Color Analyzer 🎨 (SVG Farb-Analysator)
+![SVG Color Analyzer](docs/images/banner.png)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![PWA Ready](https://img.shields.io/badge/PWA-Ready-success?style=for-the-badge)
+# SVG Color Analyzer
 
-*Bilingual Web Application (German / English) to analyze the exact pixel-by-pixel color distribution of SVG vector graphics.*
+[![Latest release](https://img.shields.io/github/v/release/dwohlgemuth-link/svg-color-analyzer?label=release)](https://github.com/dwohlgemuth-link/svg-color-analyzer/releases/latest)
+![Platform](https://img.shields.io/badge/platform-web%20browser-0078d4)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e)
+![Offline](https://img.shields.io/badge/offline-ready-2ea043)
+![No uploads](https://img.shields.io/badge/uploads-none-lightgrey)
 
----
+**[Open the live app](https://dwohlgemuth-link.github.io/svg-color-analyzer/)** (nothing to install)
 
-## 🇺🇸 English Info
+See which colors an SVG graphic really contains, and in what proportions, pixel by pixel. The file is analyzed in your browser and never uploaded. No account, no cookies, no analytics.
 
-This repository contains a high-performance, single-file Web Application that allows you to upload any `.svg` file and calculates exactly which colors are present and in what proportions.
+**[Deutsche Version](README.de.md)**
 
-### ✨ Features
-* **Zero Dependencies:** The entire logic (including the image parsing and mathematical analysis), styling (Tailwind via CDN), and PWA config is housed in a single `index.html` file. No build step required!
-* **Exact Pixel Math:** Parses the SVG onto a hidden canvas and loops through the image data to ensure mathematically exact results. Uses the *Hare-Niemeyer* method to ensure percentages sum up to exactly 100.00%.
-* **Color Grouping Tolerance:** Features a slider to group similar colors (anti-aliasing shades) based on euclidean distance in the RGB color space.
-* **Bilingual:** Instantly switch between English and German.
-* **PWA / Installable:** Contains an inline manifest and service worker. You can "Add to Home Screen" on iOS/Android or install it on your Desktop. 
+## Preview
 
-### 🚀 Usage
-1. Clone the repository or simply download `index.html`.
-2. Open `index.html` in any modern web browser.
-3. *Alternatively:* Host it directly via GitHub Pages!
+Screenshot with invented sample data.
 
----
+![Result view: preview of the graphic, tolerance slider and a table of colors with pixel count and share](docs/images/preview.png)
 
-## 🇩🇪 Deutsche Info
+## Features
 
-Dieses Repository enthält eine extrem performante Single-File Web-App. Du kannst jede beliebige `.svg` Datei hochladen und die App berechnet dir pixelgenau, welche Farben zu welchem Anteil darin enthalten sind.
+| Feature | Details |
+| --- | --- |
+| Input | Drop an `.svg` file or click to choose one |
+| Pixel analysis | Renders the graphic to a canvas and counts every pixel |
+| Results | Color swatch, HEX code, pixel count and share for each color group |
+| Exact totals | Shares have two decimals and always add up to 100.00 % (Hare-Niemeyer) |
+| Tolerance | 0 to 50 %: groups similar shades, for example from anti-aliasing, by distance in RGB |
+| Transparency | Transparent pixels can be ignored or counted |
+| Languages | German and English, switchable at any time |
 
-### ✨ Funktionen
-* **Keine Abhängigkeiten:** Die gesamte Logik, das Styling (Tailwind via CDN) und die PWA-Konfiguration befinden sich in einer einzigen `index.html`. Kein Build-Prozess nötig!
-* **Exakte Mathematik:** Die SVG wird auf ein verstecktes Canvas-Element gerendert und pixel für pixel ausgelesen. Nutzt das *Hare-Niemeyer-Verfahren*, um sicherzustellen, dass die Anteile exakt 100,00% ergeben.
-* **Toleranz-Regler:** Bietet die Möglichkeit, ähnliche Farbtöne (z.B. durch Kantenglättung/Anti-Aliasing) basierend auf euklidischer Distanz im RGB-Raum zusammenzufassen.
-* **Zweisprachig:** Direkter Wechsel zwischen Deutsch und Englisch möglich.
-* **PWA / Installierbar:** Dank Inline-Manifest und Service Worker kann die Seite über "Zum Startbildschirm hinzufügen" als App installiert werden.
+## Quick start
 
-### 🚀 Nutzung
-1. Repository klonen oder die `index.html` herunterladen.
-2. Die `index.html` im Browser öffnen.
-3. *Alternativ:* Kostenlos über GitHub Pages hosten!
+1. Open the live app.
+2. Drop an SVG file onto the upload area.
+3. Adjust the tolerance until the color groups match what you see.
 
----
-### License
-MIT License - feel free to use and modify!
+**On the home screen:** iOS Safari: Share > *Add to Home Screen*. Android Chrome: menu > *Add to Home screen*.
+
+## Offline
+
+On the first visit a service worker stores the app, its styles and the font in your browser. From then on it also opens without a connection. When you are online, updates to the app arrive by themselves.
+
+## How it works
+
+The graphic is drawn at its own size, scaled down to at most 2000 pixels on the longer side (800 × 800
+if it declares no size). Pixels with an alpha value below 10 count as transparent. Colors are then grouped
+from the most frequent one downwards.
+
+## Known limits
+
+- Anti-aliasing creates extra shades; use the tolerance to merge them.
+- Images and fonts that the SVG loads from other places are not rendered.
+- Large graphics are analyzed in the reduced size.
+- The first visit needs an internet connection; after that the app works offline.
+
+## Run locally
+
+There is no build step. The app is `index.html`; opened as a file it runs without the offline function.
+
+```powershell
+git clone https://github.com/dwohlgemuth-link/svg-color-analyzer.git
+start svg-color-analyzer/index.html
+```
+
+Built with: HTML · JavaScript · Canvas · Tailwind CSS.
+
+## Privacy and license
+
+© 2026 Damon C. Wohlgemuth-Link ([@dwohlgemuth-link](https://github.com/dwohlgemuth-link))
+
+The SVG file you choose is read and analyzed inside your browser. It is not uploaded anywhere. The page itself loads Tailwind CSS and the Inter font from external servers, see [PRIVACY.md](PRIVACY.md). Released under the [MIT License](LICENSE); third-party components are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
