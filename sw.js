@@ -1,7 +1,7 @@
 // Offline-Funktion: Die App und ihre Styles und Schriften liegen nach dem ersten Besuch im Browser.
 const PREFIX = 'svg-color-offline-';
-const CACHE = PREFIX + '3';
-const APP = ['./', 'manifest.webmanifest', 'manifest.en.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+const CACHE = PREFIX + '4';
+const APP = ['./', 'app-shell.css', 'app-shell.js', 'manifest.webmanifest', 'manifest.en.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
     'icons/apple-touch-icon.png'];
 const TAILWIND = 'https://cdn.tailwindcss.com/';
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';

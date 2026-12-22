@@ -40,7 +40,7 @@ Bildschirmfoto mit erfundenen Beispieldaten.
 2. Eine SVG-Datei auf die Fläche ziehen.
 3. Toleranz einstellen, bis die Farbgruppen zum Bild passen.
 
-**Auf dem Home-Bildschirm:** iOS Safari: Teilen > *Zum Home-Bildschirm*. Android Chrome: Menü > *Zum Startbildschirm hinzufügen*.
+**Auf dem Home-Bildschirm:** Die App erkennt Gerät und Browser und zeigt die passenden Schritte, beim ersten Aufruf und im Info-Fenster.
 
 ## Offline
 

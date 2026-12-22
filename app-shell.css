@@ -1,0 +1,44 @@
+/* Gemeinsamer Rahmen: fester Kopf, scrollender und zoombarer Inhalt, Fußleiste. Farben: --theme und --dark. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+/* Safari färbt Statusleiste und Adresszeile nach dieser Farbe */
+html, body { background-color: var(--theme) !important; }
+body { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
+/* iOS kennt nur "manipulation" (kein Doppeltipp-Zoom), Android nimmt die zweite Zeile */
+* { touch-action: manipulation; touch-action: pan-x pan-y; }
+
+.app-header {
+    flex: none;
+    background: linear-gradient(180deg, var(--theme), var(--dark));
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+.app-scroll {
+    flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    background-color: var(--page);
+    padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+.app-footer {
+    flex: none;
+    height: max(10px, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, var(--dark), var(--theme));
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, .12);
+}
+.zoom-sizer.zoomed { overflow: hidden; }
+.zoom-sizer.zoomed > .zoom-stage { transform-origin: 0 0; }
+
+#infoModal { cursor: pointer; }
+#infoModal > div { cursor: auto; }
+
+.install-prompt {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(env(safe-area-inset-bottom) + 20px);
+    width: 90%; max-width: 400px; z-index: 40; padding: 15px;
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
+}
+.install-prompt h2 { margin: 0 0 8px; text-align: center; font-size: .9rem; font-weight: 600; color: #1f2937; }
+.install-prompt button {
+    width: 100%; margin-top: 12px; padding: 8px; border-radius: 6px; background: #f3f4f6;
+    color: var(--theme); font-size: .75rem; font-weight: 700; text-transform: uppercase;
+}
+.install-steps { list-style: decimal; padding-left: 20px; font-size: .8rem; line-height: 1.5; color: #4b5563; text-align: left; }
+.install-steps li + li { margin-top: 6px; }
+.install-steps svg { display: inline-block; width: 18px; height: 18px; vertical-align: text-bottom; color: var(--theme); }

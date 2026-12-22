@@ -40,7 +40,7 @@ Screenshot with invented sample data.
 2. Drop an SVG file onto the upload area.
 3. Adjust the tolerance until the color groups match what you see.
 
-**On the home screen:** iOS Safari: Share > *Add to Home Screen*. Android Chrome: menu > *Add to Home screen*.
+**On the home screen:** The app detects your device and browser and shows the matching steps, on first visit and in the info dialog.
 
 ## Offline
 
