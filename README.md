@@ -31,6 +31,7 @@ Screenshot with invented sample data.
 | Exact totals | Shares have two decimals and always add up to 100.00 % (Hare-Niemeyer) |
 | Tolerance | 0 to 50 %: groups similar shades, for example from anti-aliasing, by distance in RGB |
 | Transparency | Transparent pixels can be ignored or counted |
+| Mobile | Info dialog and a hint for adding the app to the iOS home screen |
 | Languages | German and English, switchable at any time |
 
 ## Quick start

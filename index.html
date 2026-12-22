@@ -64,6 +64,21 @@
             background: #cbd5e1;
             border-radius: 10px;
         }
+        .ios-prompt {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 50;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
     </style>
 
     <link rel="manifest" href="manifest.webmanifest">
@@ -75,10 +90,15 @@
 <body class="min-h-screen p-4 md:p-8">
 
     <!-- Header / Language Toggle -->
-    <div class="max-w-5xl mx-auto flex justify-end mb-4">
+    <div class="max-w-5xl mx-auto flex justify-end items-center gap-3 mb-4">
         <button id="langBtn" onclick="toggleLanguage()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg px-4 py-2 text-sm font-bold shadow-sm transition-colors">
             EN
         </button>
+                <button aria-label="Info" onclick="document.getElementById('infoModal').classList.remove('hidden')" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-sm rounded-full p-2 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </button>
     </div>
 
     <div class="max-w-5xl mx-auto space-y-8">
@@ -225,6 +245,39 @@
         </main>
     </div>
 
+    <!-- PWA Install Prompt for iOS -->
+    <div id="iosPrompt" class="ios-prompt border border-gray-200">
+        <p class="text-sm text-gray-800 font-medium mb-2" data-i18n="iosAddTitle">Zum Home-Bildschirm hinzufügen:</p>
+        <p class="text-xs text-gray-600 mb-3"><span data-i18n="iosAddDesc1">Tippe auf</span> <svg viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 inline-block text-blue-500"><path fill-rule="evenodd" d="M10 3a1 1 0 01.707.293l3 3a1 1 0 01-1.414 1.414L11 6.414V13a1 1 0 11-2 0V6.414L7.707 7.707a1 1 0 01-1.414-1.414l3-3A1 1 0 0110 3zm-3.707 9.293a1 1 0 011.414 0L10 14.586l2.293-2.293a1 1 0 011.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg> <span data-i18n="iosAddDesc2">und dann auf "Zum Home-Bildschirm".</span></p>
+        <button onclick="document.getElementById('iosPrompt').style.display='none'" class="text-brand-600 text-xs font-bold uppercase w-full py-2 bg-gray-100 rounded" data-i18n="iosClose">Schließen</button>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="infoModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-full overflow-y-auto p-6 shadow-2xl relative">
+            <button onclick="document.getElementById('infoModal').classList.add('hidden')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="modalAbout">Über diese App</h3>
+            <p class="text-sm text-gray-600 mb-4" data-i18n="modalDesc">
+                Diese Web-App zeigt pixelgenau, welche Farben eine SVG-Grafik in welchem Verhältnis enthält. Die Datei bleibt in deinem Browser.
+            </p>
+            <ul class="text-sm text-gray-600 list-disc list-inside mb-4 space-y-1">
+                <li data-i18n="modalLi1">Stellen 1-11 abwechselnd mit 2 und 1 multiplizieren.</li>
+                <li data-i18n="modalLi2">Bei zweistelligen Produkten Quersumme bilden.</li>
+                <li data-i18n="modalLi3">Alles addieren.</li>
+                <li data-i18n="modalLi4">Differenz zum nächsten 10er-Vielfachen ist die Prüfziffer.</li>
+            </ul>
+            <p class="text-sm text-gray-600 font-semibold mb-2" data-i18n="modalAppTitle">Als App installieren:</p>
+            <p class="text-xs text-gray-500 mb-6" data-i18n="modalAppDesc">
+                Diese Seite ist als Progressive Web App (PWA) konzipiert. Über die Browser-Optionen kann sie als eigenständige App auf dem Gerät installiert werden. Sie funktioniert dann auch offline.
+            </p>
+            <button onclick="document.getElementById('infoModal').classList.add('hidden')" class="w-full bg-brand-600 text-white rounded-xl py-3 font-semibold hover:bg-brand-900 transition-colors" data-i18n="btnUnderstood">Verstanden</button>
+        </div>
+    </div>
+
     <!-- Hidden Canvas -->
     <canvas id="renderCanvas" class="hidden"></canvas>
 
@@ -243,6 +296,19 @@
                 thColor: "Farbe", thHex: "HEX Code", thPixels: "Pixel", thShare: "Anteil", thTotal: "Gesamt:",
                 errType: "Bitte lade eine gültige SVG-Datei hoch.", errCanvas: "Canvas Kontext Fehler.", 
                 errImgLoad: "Fehler beim Konvertieren der SVG.", errCORS: "Fehler bei der Bildanalyse (CORS/Defekte SVG).",
+                modalAbout: "Über diese App",
+                modalDesc: "Diese Web-App zeigt pixelgenau, welche Farben eine SVG-Grafik in welchem Verhältnis enthält. Die Datei bleibt in deinem Browser.",
+                modalLi1: "SVG-Datei ablegen oder auswählen.",
+                modalLi2: "Die Grafik wird gezeichnet und Pixel für Pixel gezählt.",
+                modalLi3: "Die Toleranz fasst ähnliche Farbtöne zusammen.",
+                modalLi4: "Die Anteile ergeben zusammen immer 100 %.",
+                modalAppTitle: "Als App installieren:",
+                modalAppDesc: "Diese Seite ist als Progressive Web App (PWA) konzipiert. Über die Browser-Optionen (\"Zum Startbildschirm hinzufügen\") kann sie als eigenständige App installiert werden. Sie funktioniert auch offline.",
+                btnUnderstood: "Verstanden",
+                iosAddTitle: "Zum Home-Bildschirm hinzufügen:",
+                iosAddDesc1: "Tippe auf",
+                iosAddDesc2: "und dann auf \"Zum Home-Bildschirm\".",
+                iosClose: "Schließen",
                 txtTransInfo: "{0} transparente Pixel ignoriert.", txtGroupSub: "Aus {0} exakten Farbtönen zusammengefasst."
             },
             en: {
@@ -257,6 +323,19 @@
                 thColor: "Color", thHex: "HEX Code", thPixels: "Pixels", thShare: "Share", thTotal: "Total:",
                 errType: "Please upload a valid SVG file.", errCanvas: "Canvas Context Error.",
                 errImgLoad: "Error converting the SVG.", errCORS: "Error during image analysis (CORS/Broken SVG).",
+                modalAbout: "About this app",
+                modalDesc: "This web app shows which colors an SVG graphic contains and in what proportions, pixel by pixel. The file stays in your browser.",
+                modalLi1: "Drop or choose an SVG file.",
+                modalLi2: "The graphic is rendered and counted pixel by pixel.",
+                modalLi3: "The tolerance groups similar shades.",
+                modalLi4: "The shares always add up to 100%.",
+                modalAppTitle: "Install as App:",
+                modalAppDesc: "This page is built as a Progressive Web App (PWA). You can install it as a standalone app via your browser's \"Add to Home Screen\" option. It also works offline.",
+                btnUnderstood: "Understood",
+                iosAddTitle: "Add to Home Screen:",
+                iosAddDesc1: "Tap",
+                iosAddDesc2: "and then \"Add to Home Screen\".",
+                iosClose: "Close",
                 txtTransInfo: "{0} transparent pixels ignored.", txtGroupSub: "Grouped from {0} exact shades."
             }
         };
@@ -299,6 +378,14 @@
             if(svgDataUrl && !document.getElementById('loadingState').classList.contains('hidden') == false) {
                 renderResultsUI();
             }
+        }
+
+        // Install hint for iOS
+        if (/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase()) && !window.navigator.standalone) {
+            setTimeout(() => {
+                document.getElementById('iosPrompt').style.display = 'block';
+                setTimeout(() => document.getElementById('iosPrompt').style.display = 'none', 10000);
+            }, 2000);
         }
 
         function toggleLanguage() {

@@ -31,6 +31,7 @@ Bildschirmfoto mit erfundenen Beispieldaten.
 | Exakte Summen | Anteile mit zwei Nachkommastellen, zusammen immer 100,00 % (Hare-Niemeyer) |
 | Toleranz | 0 bis 50 %: fasst ähnliche Töne, etwa aus der Kantenglättung, nach RGB-Abstand zusammen |
 | Transparenz | Transparente Pixel ignorieren oder mitzählen |
+| Mobil | Info-Fenster und ein Hinweis zum iOS-Home-Bildschirm |
 | Sprachen | Deutsch und Englisch, jederzeit umschaltbar |
 
 ## Schnellstart
