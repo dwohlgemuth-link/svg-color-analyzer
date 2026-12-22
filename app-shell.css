@@ -8,7 +8,7 @@ body { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
 
 .app-header {
     flex: none;
-    background: linear-gradient(180deg, var(--theme), var(--dark));
+    background: linear-gradient(180deg, var(--theme) 0, var(--theme) 60%, var(--dark) 100%);
     padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
 .app-scroll {
@@ -23,6 +23,12 @@ body { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
     box-shadow: 0 -2px 8px rgba(0, 0, 0, .12);
 }
 .zoom-sizer.zoomed { overflow: hidden; }
+
+/* Als Web-App: keine Adresszeile, also keine Fußleiste. iOS rechnet 100dvh um die Statusleiste zu kurz. */
+html.standalone, html.standalone body { height: 100vh; }
+html.standalone .app-footer { display: none; }
+html.standalone .app-scroll { padding-bottom: env(safe-area-inset-bottom); }
+html.standalone .app-header { padding-top: calc(env(safe-area-inset-top) + 10px); }
 .zoom-sizer.zoomed > .zoom-stage { transform-origin: 0 0; }
 
 #infoModal { cursor: pointer; }

@@ -69,11 +69,9 @@
 
     <style>:root { --theme: #6e2f7d; --dark: #461d52; --page: #f8fafc; }</style>
     <link rel="stylesheet" href="app-shell.css">
-    <script src="app-shell.js"></script>
+    <script src="app-shell.js" data-title-de="SVG Farb-Analysator" data-title-en="SVG Color Analyzer"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="manifest.webmanifest">
-    <meta name="apple-mobile-web-app-title" content="SVG Farb-Analysator">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#6e2f7d">
@@ -345,7 +343,7 @@
             document.querySelector('meta[name="apple-mobile-web-app-title"]').content = i18n[currentLang].title;
             document.querySelector('link[rel="manifest"]').setAttribute('href',
                 currentLang === 'en' ? 'manifest.en.webmanifest' : 'manifest.webmanifest');
-            history.replaceState(null, '', currentLang === 'en' ? '?lang=en' : location.pathname);
+            history.replaceState(history.state, '', currentLang === 'en' ? '?lang=en' : location.pathname);
             document.getElementById('langBtn').textContent = currentLang === 'de' ? 'EN' : 'DE';
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -360,9 +358,20 @@
         }
 
         function toggleLanguage() {
-            currentLang = currentLang === 'de' ? 'en' : 'de';
-            updateTexts();
+            const state = currentFile && svgDataUrl ? { name: currentFile.name, data: svgDataUrl,
+                ignore: chkIgnoreTrans.checked, tolerance: rngTolerance.value } : null;
+            appShell.switchLanguage(currentLang === 'de' ? 'en' : 'de', state);
         }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const state = appShell.takeState();
+            if (!state) return;
+            chkIgnoreTrans.checked = state.ignore;
+            rngTolerance.value = state.tolerance;
+            tolValue.textContent = state.tolerance + '%';
+            const blob = await (await fetch(state.data)).blob();
+            processFile(new File([blob], state.name, { type: 'image/svg+xml' }));
+        });
 
         // Event Listeners for Drag & Drop
         uploadView.addEventListener('click', () => fileInput.click());

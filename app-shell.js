@@ -1,5 +1,14 @@
 // Gemeinsam für die Apps: Zoom nur im Inhalt, Anleitung zum Ablegen je Gerät und Browser, Info-Fenster.
 (() => {
+    // Beides muss schon beim Laden stimmen: iOS übernimmt Name und Manifest nicht mehr, wenn sie sich später ändern
+    const names = document.currentScript.dataset;
+    const english = new URLSearchParams(location.search).get('lang') === 'en';
+    const title = english ? names.titleEn : names.titleDe;
+    document.title = title;
+    document.head.append(
+        Object.assign(document.createElement('meta'), { name: 'apple-mobile-web-app-title', content: title }),
+        Object.assign(document.createElement('link'), { rel: 'manifest', href: english ? 'manifest.en.webmanifest' : 'manifest.webmanifest' }));
+
     const icon = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
     const ICONS = {
         page: icon('<path d="M4 6h16M4 12h16M4 18h10"/>'),
@@ -82,6 +91,7 @@
     const platform = detect(navigator.userAgent, navigator.maxTouchPoints);
     const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
     let prompt;
+    document.documentElement.classList.toggle('standalone', Boolean(installed));
 
     function render() {
         const lang = document.documentElement.lang === 'en' ? 'en' : 'de';
@@ -180,5 +190,17 @@
         }, 2000);
     });
 
-    window.appShell = { detect, platform };
+    // Sprachwechsel lädt neu; die Eingaben reisen im Verlaufseintrag mit und werden danach gelöscht
+    function switchLanguage(lang, state) {
+        history.replaceState({ app: state }, '', lang === 'en' ? '?lang=en' : location.pathname);
+        location.reload();
+    }
+
+    function takeState() {
+        const state = history.state?.app;
+        if (state) history.replaceState(null, '');
+        return state;
+    }
+
+    window.appShell = { detect, platform, switchLanguage, takeState };
 })();
