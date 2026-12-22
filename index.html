@@ -20,11 +20,12 @@
                 extend: {
                     colors: {
                         brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            900: '#312e81',
+                            50: '#fbf2f8',
+                            100: '#f6e1ef',
+                            200: '#ecc3df',
+                            500: '#b0518f',
+                            600: '#7a3a8c',
+                            900: '#461d52',
                         }
                     }
                 }
@@ -50,7 +51,7 @@
 
         .drag-over {
             background-color: #f1f5f9 !important; /* slate-100 */
-            border-color: #6366f1 !important; /* indigo-500 */
+            border-color: #b0518f !important;
         }
         
         /* Custom scrollbar for table */
@@ -83,7 +84,7 @@
         html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
         body { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
         * { touch-action: pan-x pan-y; }
-        .app-header { flex: none; }
+        .app-header { flex: none; background: linear-gradient(145deg, #6e2f7d, #461d52); }
         .app-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     </style>
 
@@ -91,12 +92,12 @@
     <meta name="apple-mobile-web-app-title" content="SVG Farb-Analysator">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#6e2f7d">
 </head>
 <body class="antialiased">
 
     <!-- Header -->
-    <header class="app-header bg-brand-600 text-white shadow-md w-full z-10">
+    <header class="app-header text-white shadow-md w-full z-10">
         <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5 flex items-center justify-between gap-3">
             <h1 class="min-w-0 text-lg sm:text-2xl font-bold flex items-center gap-2">
                 <img src="icons/icon.svg" alt="" class="h-8 w-8 sm:h-10 sm:w-10 flex-none">
@@ -160,7 +161,7 @@
                                 <h4 class="font-medium text-sm text-slate-800" data-i18n="optTitle">Analyse-Optionen</h4>
                                 
                                 <label class="flex items-center gap-2 text-sm cursor-pointer text-slate-700 select-none">
-                                    <input type="checkbox" id="chkIgnoreTrans" checked class="rounded text-brand-600 focus:ring-brand-500 h-4 w-4" />
+                                    <input type="checkbox" id="chkIgnoreTrans" checked class="rounded accent-brand-600 text-brand-600 focus:ring-brand-500 h-4 w-4" />
                                     <span data-i18n="optIgnore">Transparent ignorieren</span>
                                 </label>
                                 
@@ -209,10 +210,10 @@
                                     <p class="text-sm text-brand-600 font-medium mb-1" data-i18n="statPixels">Analysierte Pixel</p>
                                     <p id="statTotalPixels" class="text-2xl font-bold text-brand-900">0</p>
                                 </div>
-                                <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
-                                    <p class="text-sm text-emerald-600 font-medium mb-1" data-i18n="statGroups">Farbgruppen</p>
-                                    <p id="statTotalGroups" class="text-2xl font-bold text-emerald-900">0</p>
-                                    <p id="statGroupsSub" class="text-[11px] text-emerald-700/80 mt-1 hidden"></p>
+                                <div class="bg-brand-50 p-4 rounded-xl border border-brand-100">
+                                    <p class="text-sm text-brand-600 font-medium mb-1" data-i18n="statGroups">Farbgruppen</p>
+                                    <p id="statTotalGroups" class="text-2xl font-bold text-brand-900">0</p>
+                                    <p id="statGroupsSub" class="text-[11px] text-brand-600/80 mt-1 hidden"></p>
                                 </div>
                             </div>
 
@@ -258,7 +259,7 @@
     <div id="iosPrompt" class="ios-prompt border border-gray-200">
         <p class="text-sm text-gray-800 font-semibold mb-2" data-i18n="iosAddTitle">Zum Home-Bildschirm hinzufügen</p>
         <ol class="text-xs text-gray-600 mb-3 space-y-1.5 text-left list-decimal pl-5">
-            <li><span data-i18n="iosStep1">In Safari auf „Teilen“ tippen</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 inline-block align-text-bottom text-blue-500" aria-hidden="true"><path d="M8 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/></svg> <span class="text-gray-400" data-i18n="iosStep1Hint">(neuere iOS-Versionen: zuerst auf •••)</span></li>
+            <li><span data-i18n="iosStep1">In Safari auf „Teilen“ tippen</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 inline-block align-text-bottom text-brand-500" aria-hidden="true"><path d="M8 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/></svg> <span class="text-gray-400" data-i18n="iosStep1Hint">(neuere iOS-Versionen: zuerst auf •••)</span></li>
             <li data-i18n="iosStep2">„Zum Home-Bildschirm“ wählen</li>
         </ol>
         <button onclick="document.getElementById('iosPrompt').style.display='none'" class="text-brand-600 text-xs font-bold uppercase w-full py-2 bg-gray-100 rounded" data-i18n="iosClose">Schließen</button>
